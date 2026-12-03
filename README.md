@@ -14,7 +14,9 @@ Entry for the make.fun bounty
 ## How it works
 
 `main.py` (Python 3.13, standard library only) writes that single line to
-`$MAKEFUN_OUTPUT_DIR/entry.txt` (or `/output/entry.txt` when unset). The
+`$MAKEFUN_OUTPUT_DIR/entry.txt` (or `/output/entry.txt` when unset), then
+reads it back and verifies the written file matches the line and stays
+inside the 1–100 character gate, printing a short confirmation. The
 line is 71 characters of UTF-8 text — inside the 1–100 character gate.
 
 ## Why this line

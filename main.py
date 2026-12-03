@@ -34,5 +34,21 @@ if not 1 <= len(ENTRY) <= 100:
 
 out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+out_path = os.path.join(out_dir, "entry.txt")
+with open(out_path, "w", encoding="utf-8") as f:
     f.write(ENTRY)
+
+# Post-write verification: read the entry back and confirm what was
+# actually written on disk matches the intended line and the gate.
+with open(out_path, "r", encoding="utf-8") as f:
+    written = f.read()
+if written != ENTRY:
+    print("error: entry.txt does not match the intended entry", file=sys.stderr)
+    sys.exit(1)
+if not 1 <= len(written) <= 100:
+    print(
+        f"error: written entry is {len(written)} characters, outside 1-100",
+        file=sys.stderr,
+    )
+    sys.exit(1)
+print(f"wrote {out_path} ({len(written)} characters, verified)")
